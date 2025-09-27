@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anwaya</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: 
+                linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.3) 0%, transparent 50%),
+                linear-gradient(135deg, #1a1a2e 0%, #16213e 25%, #0f3460 50%, #533483 75%, #7209b7 100%);
+            background-size: cover, 200% 200%, 200% 200%, 200% 200%, 100% 100%;
+            background-attachment: fixed;
+            animation: gradientShift 15s ease infinite;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+            max-width: 600px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .greeting {
+            font-size: 4rem;
+            font-weight: bold;
+            margin-bottom: 40px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5), 0 0 20px rgba(255,255,255,0.1);
+            animation: fadeInDown 1s ease-out;
+            background: linear-gradient(45deg, #ff6b6b, #ffa500, #ff6b6b);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInDown 1s ease-out, textGlow 3s ease-in-out infinite alternate;
+        }
+
+        .tap-button {
+            background: linear-gradient(45deg, #ff6b6b, #ffa500);
+            border: none;
+            border-radius: 50px;
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+
+        .tap-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            background: linear-gradient(45deg, #ff5252, #ff9800);
+        }
+
+        .tap-button:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        .message-container {
+            margin-top: 40px;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .beautiful-message {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 30px;
+            font-size: 1.3rem;
+            line-height: 1.6;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px) scale(0.9);
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .beautiful-message.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .beautiful-message .emoji {
+            font-size: 2rem;
+            margin: 10px 0;
+            display: block;
+        }
+
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 20;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff6b6b;
+            font-size: 2rem;
+            opacity: 0;
+            animation: floatUp 3s ease-out forwards;
+            z-index: 25;
+        }
+
+        .firework {
+            position: absolute;
+            font-size: 2.5rem;
+            opacity: 0;
+            animation: fireworkShoot 2.5s ease-out forwards;
+            z-index: 25;
+        }
+
+        .balloon {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0;
+            animation: balloonFloat 4s ease-out forwards;
+            z-index: 25;
+        }
+
+        @keyframes textGlow {
+            0% {
+                background-position: 0% 50%;
+                filter: drop-shadow(0 0 10px rgba(255, 107, 107, 0.5));
+            }
+            100% {
+                background-position: 100% 50%;
+                filter: drop-shadow(0 0 20px rgba(255, 165, 0, 0.8));
+            }
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 0%, 0% 50%, 100% 50%, 50% 0%, 0% 0%;
+            }
+            25% {
+                background-position: 0% 0%, 25% 75%, 75% 25%, 25% 25%, 0% 0%;
+            }
+            50% {
+                background-position: 0% 0%, 50% 100%, 50% 0%, 100% 50%, 0% 0%;
+            }
+            75% {
+                background-position: 0% 0%, 75% 25%, 25% 75%, 75% 75%, 0% 0%;
+            }
+            100% {
+                background-position: 0% 0%, 100% 50%, 0% 50%, 50% 100%, 0% 0%;
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+
+        @keyframes fireworkShoot {
+            0% {
+                opacity: 1;
+                transform: translateY(100vh) scale(0.5);
+                bottom: -50px;
+            }
+            70% {
+                opacity: 1;
+                transform: translateY(-60vh) scale(1);
+            }
+            85% {
+                opacity: 1;
+                transform: translateY(-65vh) scale(1.8) rotate(180deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-70vh) scale(0.3) rotate(360deg);
+            }
+        }
+
+        @keyframes balloonFloat {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                opacity: 1;
+                transform: translateY(-50px) rotate(10deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-150px) rotate(-10deg);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .pulse {
+            animation: pulse 0.6s ease-in-out;
+        }
+
+        @media (max-width: 768px) {
+            .greeting {
+                font-size: 2.5rem;
+                margin-bottom: 30px;
+            }
+            
+            .tap-button {
+                padding: 15px 30px;
+                font-size: 1.2rem;
+            }
+            
+            .beautiful-message {
+                font-size: 1.1rem;
+                padding: 20px;
+                margin: 0 10px;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            .firework {
+                font-size: 2rem;
+            }
+            
+            .balloon {
+                font-size: 1.5rem;
+            }
+            
+            .heart {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .greeting {
+                font-size: 2rem;
+                margin-bottom: 25px;
+            }
+            
+            .tap-button {
+                padding: 12px 25px;
+                font-size: 1.1rem;
+            }
+            
+            .beautiful-message {
+                font-size: 1rem;
+                padding: 15px;
+                margin: 0 5px;
+            }
+            
+            .firework {
+                font-size: 1.8rem;
+            }
+            
+            .balloon {
+                font-size: 1.3rem;
+            }
+            
+            .heart {
+                font-size: 1.3rem;
+            }
+            
+            .message-container {
+                min-height: 120px;
+                margin-top: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts"></div>
+    
+    <div class="container">
+        <h1 class="greeting">Hey Anwaya</h1>
+        
+        <button class="tap-button" onclick="showBeautifulMessage()">
+            ✨ Tap Me! ✨
+        </button>
+        
+        <div class="message-container">
+            <div class="beautiful-message" id="message">
+                <span class="emoji">🌟</span>
+                You are absolutely amazing, Anwaya! <br>
+Anwaya de favourite color njan guess cheythu parayam – black, blue, pinne red um… correct alle? 😊 <br>
+Aa red dress il Anwaya kaanan nalla bangi und! ❤️ <br>
+Keep going, Anwaya  you are truly a wonderful person!
+                <span class="emoji">💖</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let messageShown = false;
+
+        function showBeautifulMessage() {
+            const message = document.getElementById('message');
+            const button = document.querySelector('.tap-button');
+            
+            // Add pulse effect to button
+            button.classList.add('pulse');
+            setTimeout(() => button.classList.remove('pulse'), 600);
+            
+            if (!messageShown) {
+                // Show message with animation
+                message.classList.add('show');
+                messageShown = true;
+                
+                // Create floating hearts effect
+                createFloatingHearts();
+                
+                // Change button text
+                button.innerHTML = '✨ Thank You! ✨';
+            }
+        }
+
+        function createFloatingHearts() {
+            const container = document.querySelector('.floating-hearts');
+            const hearts = ['💖', '💕', '💗', '💝', '🌟', '✨'];
+            const fireworks = ['🎆', '🎇', '💥', '⚡', '🔥'];
+            const balloons = ['🎈', '🎀', '🎊', '🎉', '🎁'];
+            
+            // Create hearts
+            for (let i = 0; i < 6; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDelay = Math.random() * 1 + 's';
+                    container.appendChild(heart);
+                    
+                    setTimeout(() => {
+                        if (heart.parentNode) {
+                            heart.parentNode.removeChild(heart);
+                        }
+                    }, 3000);
+                }, i * 200);
+            }
+            
+            // Create fireworks shooting from bottom
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    const firework = document.createElement('div');
+                    firework.className = 'firework';
+                    firework.innerHTML = fireworks[Math.floor(Math.random() * fireworks.length)];
+                    firework.style.left = Math.random() * 100 + '%';
+                    firework.style.bottom = '-50px';
+                    firework.style.position = 'fixed';
+                    firework.style.animationDelay = Math.random() * 0.5 + 's';
+                    container.appendChild(firework);
+                    
+                    setTimeout(() => {
+                        if (firework.parentNode) {
+                            firework.parentNode.removeChild(firework);
+                        }
+                    }, 2500);
+                }, i * 150);
+            }
+            
+            // Create balloons
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    const balloon = document.createElement('div');
+                    balloon.className = 'balloon';
+                    balloon.innerHTML = balloons[Math.floor(Math.random() * balloons.length)];
+                    balloon.style.left = Math.random() * 100 + '%';
+                    balloon.style.animationDelay = Math.random() * 1 + 's';
+                    container.appendChild(balloon);
+                    
+                    setTimeout(() => {
+                        if (balloon.parentNode) {
+                            balloon.parentNode.removeChild(balloon);
+                        }
+                    }, 4000);
+                }, i * 100);
+            }
+        }
+
+        // Add some sparkle effects on mouse move
+        document.addEventListener('mousemove', function(e) {
+            if (Math.random() > 0.95) {
+                const sparkle = document.createElement('div');
+                sparkle.innerHTML = '✨';
+                sparkle.style.position = 'absolute';
+                sparkle.style.left = e.clientX + 'px';
+                sparkle.style.top = e.clientY + 'px';
+                sparkle.style.pointerEvents = 'none';
+                sparkle.style.fontSize = '1rem';
+                sparkle.style.animation = 'floatUp 2s ease-out forwards';
+                document.body.appendChild(sparkle);
+                
+                setTimeout(() => {
+                    if (sparkle.parentNode) {
+                        sparkle.parentNode.removeChild(sparkle);
+                    }
+                }, 2000);
+            }
+        });
+    </script>
+</body>
+</html>
